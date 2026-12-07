@@ -36,7 +36,8 @@
   "devDependencies": {
     "@battis/descriptive-types": "^0.2.3",
     "@battis/typescript-tricks": "^0.7.4",
-    "@tsconfig/node20": "^20.1.6",
+    "@tsconfig/node-lts": "^24",
+    "@types/node": "^24",
     "@types/shelljs": "^0.8.17",
     "commit-and-tag-version": "^12.6.1",
     "del-cli": "^6.0.0",

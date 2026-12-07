@@ -1,4 +1,4 @@
-import config from '@battis/eslint-config';
+import config from '@battis/eslint';
 
 export default [
   ...config,
