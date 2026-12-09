@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { PathString } from '@battis/descriptive-types';
 import { Colors } from '@battis/qui-cli.colors';
 import { Env } from '@battis/qui-cli.env';
@@ -5,8 +7,6 @@ import { Log } from '@battis/qui-cli.log';
 import * as Plugin from '@battis/qui-cli.plugin';
 import { Shell } from '@battis/qui-cli.shell';
 import { Groups } from '@groton/knowledgebase.config';
-import fs from 'node:fs';
-import path from 'node:path';
 import ora from 'ora';
 
 type GroupType = 'discussion_forum' | 'security' | 'posix' | 'dynamic';
@@ -137,6 +137,10 @@ export async function run() {
   }
 
   if (sync) {
+    Shell.exec(
+      'gcloud auth print-access-token >/dev/null 2>&1 || gcloud auth login'
+    );
+
     const groups: Groups = {};
     let nextPageToken: string | undefined = undefined;
     do {
